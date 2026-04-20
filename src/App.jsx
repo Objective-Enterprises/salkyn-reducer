@@ -2,9 +2,11 @@ import { useReducer, useState } from 'react'
 
 const INCREMENT = 'INCREMENT'
 const RESET = 'RESET'
+const CHANGE = 'CHANGE'
 
 export default function App() {
   // const [count, setCount] = useState(0)
+  // const [newCount, setNewCount] = useState('')
   // return (
   //   <>
   //     <button
@@ -13,6 +15,19 @@ export default function App() {
   //       {count}
   //     </button>
   //     <button onClick={() => setCount(0)}>Reset</button>
+  //     <form
+  //       onSubmit={e => {
+  //         e.preventDefault()
+  //         setCount(Number(newCount))
+  //       }}
+  //     >
+  //       <input
+  //         placeholder='Change count'
+  //         value={newCount}
+  //         onChange={e => setNewCount(e.target.value)}
+  //       />
+  //       <button>Submit</button>
+  //     </form>
   //   </>
   // )
 
@@ -33,12 +48,16 @@ export default function App() {
       case RESET: {
         return 5
       }
+      case CHANGE: {
+        return action.payload
+      }
       default: {
         return currentState
       }
     }
   }
   const [state, dispatch] = useReducer(reducer, 5)
+  const [newCount, setNewCount] = useState('')
   return (
     <>
       <button
@@ -57,6 +76,20 @@ export default function App() {
       >
         RESET
       </button>
+      <form
+        onSubmit={e => {
+          e.preventDefault()
+          const action = { type: CHANGE, payload: Number(newCount) }
+          dispatch(action)
+        }}
+      >
+        <input
+          placeholder='Change count'
+          value={newCount}
+          onChange={e => setNewCount(e.target.value)}
+        />
+        <button>Submit</button>
+      </form>
     </>
   )
 }
